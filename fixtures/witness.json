@@ -92,9 +92,9 @@
     {
       "task": "mx-5",
       "branch": "A",
-      "t0": 1700,
+      "t0": 2040,
       "t1": 2150,
-      "kind": "current"
+      "kind": "committed"
     },
     {
       "task": "mx-7",

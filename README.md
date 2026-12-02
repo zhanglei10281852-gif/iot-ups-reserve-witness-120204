@@ -12,4 +12,4 @@
 
 `fixtures/room.json`、`fixtures/witness.json`。
 
-试验的 steps 记录相对秒、实测瓦数、电池荷电百分比和端电压伏值。summary 由旧设备给出覆盖时长、功率区间和区间最低荷电量。档位表是独立负载箱可提供的功率，实测负载箱功率仍有波动。机柜的 sharePct 为双路同时供电的分配比例；只剩一路时由该路承担全部 demandW。检修区间的时间与 signals 一样按班次相对秒记录，boot 是设备启动编号。 operatingLimits 中的 minStartSoc 是允许继续作维护备用的回充下限，rechargeWitnessSeconds 是该下限在观测中需覆盖的秒数，minVoltageV 是带载证明的最低端电压。
+试验的 steps 记录相对秒、实测瓦数、电池荷电百分比和端电压伏值。summary 由旧设备给出覆盖时长、功率区间和区间最低荷电量。档位表是独立负载箱可提供的功率，实测负载箱功率仍有波动。机柜的 sharePct 为双路同时供电的分配比例；只剩一路时由该路承担全部 demandW。检修区间的时间与 signals 一样按班次相对秒记录，boot 是设备启动编号。 operatingLimits 中的 minStartSoc 是允许继续作维护备用的回充下限，rechargeWitnessSeconds 是该下限在观测中需覆盖的秒数，minVoltageV 是带载证明的最低端电压。 transferLimitMs 是备用路接管时机柜电源可承受的转换空档。sharePct 顺序与 paths 一致。

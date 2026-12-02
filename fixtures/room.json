@@ -43,15 +43,24 @@
       "sharePct": [
         50,
         50
-      ]
+      ],
+      "transferLimitMs": 14,
+      "canDeferWork": false
     },
     {
       "id": "rB",
       "paths": [
-        "B"
+        "B",
+        "A"
       ],
       "demandW": 690,
-      "minReserveSeconds": 180
+      "minReserveSeconds": 180,
+      "sharePct": [
+        100,
+        0
+      ],
+      "transferLimitMs": 19,
+      "canDeferWork": false
     },
     {
       "id": "rC",
@@ -64,7 +73,9 @@
       "sharePct": [
         60,
         40
-      ]
+      ],
+      "transferLimitMs": 22,
+      "canDeferWork": true
     }
   ],
   "temperatureBoundsC": [
