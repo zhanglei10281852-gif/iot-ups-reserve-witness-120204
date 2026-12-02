@@ -1,0 +1,79 @@
+{
+  "ups": [
+    {
+      "id": "ua",
+      "branch": "A",
+      "strings": [
+        "a1",
+        "a2"
+      ],
+      "format": "steps",
+      "loadBank": [
+        1500,
+        3000,
+        4500
+      ],
+      "transferGapMs": 8
+    },
+    {
+      "id": "ub",
+      "branch": "B",
+      "strings": [
+        "b1",
+        "b2"
+      ],
+      "format": "summary",
+      "loadBank": [
+        800,
+        2000,
+        3600
+      ],
+      "transferGapMs": 12
+    }
+  ],
+  "racks": [
+    {
+      "id": "rA",
+      "paths": [
+        "A",
+        "B"
+      ],
+      "demandW": 1900,
+      "minReserveSeconds": 240,
+      "sharePct": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "rB",
+      "paths": [
+        "B"
+      ],
+      "demandW": 690,
+      "minReserveSeconds": 180
+    },
+    {
+      "id": "rC",
+      "paths": [
+        "A",
+        "B"
+      ],
+      "demandW": 980,
+      "minReserveSeconds": 260,
+      "sharePct": [
+        60,
+        40
+      ]
+    }
+  ],
+  "temperatureBoundsC": [
+    19,
+    28
+  ],
+  "operatingLimits": {
+    "minStartSoc": 85,
+    "rechargeWitnessSeconds": 45,
+    "minVoltageV": 205
+  }
+}

@@ -1,0 +1,22 @@
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const read = async name => JSON.parse(await readFile(new URL('../fixtures/' + name, import.meta.url), 'utf8'));
+
+const room = await read('room.json');
+const ops = await read('witness.json');
+test('两种试验格式对应所用的电源设备', () => {
+  const devices = new Map(room.ups.map(d => [d.id, d]));
+  for (const run of ops.tests) assert.equal(devices.get(run.ups).format, run.kind);
+  const actual = new Set(room.ups.find(d => d.id === 'ua').strings);
+  assert(ops.tests.some(run => run.ups === 'ua' && run.strings.some(s => !actual.has(s))));
+  assert(ops.tests.some(run => run.ups === 'ua' && run.strings.every(s => actual.has(s))));
+});
+test('检修请求与已有时段相交且试验期间有另一侧掉电', () => {
+  const [a, b] = ops.schedule;
+  assert(a.t0 < b.t1 && b.t0 < a.t1);
+  const [start, grid, stop] = ops.signals;
+  assert(start.at < grid.at && grid.at < stop.at);
+  assert.notEqual(grid.ups, start.ups);
+});

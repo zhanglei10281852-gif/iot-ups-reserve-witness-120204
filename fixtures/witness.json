@@ -1,0 +1,165 @@
+{
+  "tests": [
+    {
+      "id": "proof-a-old",
+      "ups": "ua",
+      "strings": [
+        "a1",
+        "old-a2"
+      ],
+      "tempC": [
+        22,
+        26
+      ],
+      "kind": "steps",
+      "observations": [
+        [
+          0,
+          3100,
+          99,
+          230
+        ],
+        [
+          120,
+          3010,
+          80,
+          223
+        ],
+        [
+          270,
+          3010,
+          51,
+          216
+        ]
+      ],
+      "ended": "manual"
+    },
+    {
+      "id": "proof-a-new",
+      "ups": "ua",
+      "strings": [
+        "a1",
+        "a2"
+      ],
+      "tempC": [
+        22,
+        27
+      ],
+      "kind": "steps",
+      "observations": [
+        [
+          0,
+          1550,
+          99,
+          230
+        ],
+        [
+          110,
+          1570,
+          88,
+          223
+        ],
+        [
+          198,
+          1590,
+          81,
+          216
+        ]
+      ],
+      "ended": "grid-event"
+    },
+    {
+      "id": "proof-b-new",
+      "ups": "ub",
+      "strings": [
+        "b1",
+        "b2"
+      ],
+      "tempC": [
+        19,
+        25
+      ],
+      "kind": "summary",
+      "seconds": 240,
+      "minW": 1950,
+      "maxW": 2030,
+      "lowestSoc": 34,
+      "ended": "normal",
+      "minV": 216
+    }
+  ],
+  "schedule": [
+    {
+      "task": "mx-5",
+      "branch": "A",
+      "t0": 1700,
+      "t1": 2150,
+      "kind": "current"
+    },
+    {
+      "task": "mx-7",
+      "branch": "B",
+      "t0": 1910,
+      "t1": 2300,
+      "kind": "request"
+    }
+  ],
+  "signals": [
+    {
+      "at": 1820,
+      "ups": "ua",
+      "kind": "start",
+      "run": "a16",
+      "boot": 6,
+      "seq": 1
+    },
+    {
+      "at": 1853,
+      "ups": "ub",
+      "kind": "grid",
+      "level": "absent",
+      "boot": 3,
+      "seq": 9
+    },
+    {
+      "at": 1854,
+      "ups": "ua",
+      "kind": "unload",
+      "run": "a16",
+      "boot": 6,
+      "seq": 2
+    },
+    {
+      "at": 1871,
+      "ups": "ua",
+      "kind": "charge",
+      "soc": 43,
+      "boot": 6,
+      "seq": 3
+    },
+    {
+      "at": 2024,
+      "ups": "ua",
+      "kind": "charge",
+      "soc": 72,
+      "boot": 7,
+      "seq": 2
+    },
+    {
+      "at": 2070,
+      "ups": "ua",
+      "kind": "charge",
+      "soc": 87,
+      "boot": 7,
+      "seq": 3
+    },
+    {
+      "at": 2120,
+      "ups": "ua",
+      "kind": "charge",
+      "soc": 88,
+      "boot": 7,
+      "seq": 4
+    }
+  ]
+}
