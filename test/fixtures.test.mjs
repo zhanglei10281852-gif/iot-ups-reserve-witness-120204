@@ -20,3 +20,11 @@ test('检修请求与已有时段相交且试验期间有另一侧掉电', () =>
   assert(start.at < grid.at && grid.at < stop.at);
   assert.notEqual(grid.ups, start.ups);
 });
+const extra = await read('mobile-ups.json');
+test('附加运行资料中的设备和时间可相互核对', () => {
+  assert(extra.trace.every(trace => extra.mobile.cellSets.some(set => set.join() === trace.cellSet.join())));
+  assert.notEqual(extra.trace[0].cellSet.join(), extra.trace[1].cellSet.join());
+  const [first, second] = extra.maintenance;
+  assert(first.t0 < second.t1 && second.t0 < first.t1);
+  assert(extra.records.find(e => e.kind === 'grid-drop').t < extra.records.find(e => e.kind === 'unload').t);
+});

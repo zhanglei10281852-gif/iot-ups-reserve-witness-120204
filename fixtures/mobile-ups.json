@@ -1,0 +1,157 @@
+{
+  "rooms": [
+    {
+      "id": "east",
+      "roomRef": "room.json",
+      "dock": "dE",
+      "maxTransferMs": 14
+    },
+    {
+      "id": "south",
+      "dock": "dS",
+      "maxTransferMs": 11
+    }
+  ],
+  "mobile": {
+    "id": "move-8",
+    "cellSets": [
+      [
+        "x1",
+        "x2"
+      ],
+      [
+        "x1",
+        "x3"
+      ]
+    ],
+    "plugs": [
+      "dE",
+      "dS"
+    ],
+    "loadBankW": [
+      1500,
+      2800,
+      3700
+    ],
+    "transferMs": [
+      8,
+      14
+    ],
+    "minTransferSeconds": 70
+  },
+  "records": [
+    {
+      "job": "mv8",
+      "room": "east",
+      "t": 2011,
+      "kind": "dock-seen",
+      "dock": "dE"
+    },
+    {
+      "job": "mv8",
+      "room": "east",
+      "t": 2031,
+      "kind": "coupling-confirmed",
+      "boot": 3,
+      "seq": 40
+    },
+    {
+      "job": "mv8",
+      "room": "south",
+      "t": 2044,
+      "kind": "grid-drop",
+      "boot": 7,
+      "seq": 2
+    },
+    {
+      "job": "mv8",
+      "room": "east",
+      "t": 2047,
+      "kind": "unload",
+      "boot": 3,
+      "seq": 41
+    },
+    {
+      "job": "mv8",
+      "room": "east",
+      "t": 2088,
+      "kind": "string-change",
+      "boot": 4,
+      "seq": 1,
+      "cellSet": [
+        "x1",
+        "x3"
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "kind": "partial",
+      "cellSet": [
+        "x1",
+        "x2"
+      ],
+      "samples": [
+        [
+          0,
+          2750,
+          226,
+          98
+        ],
+        [
+          26,
+          2830,
+          219,
+          92
+        ],
+        [
+          58,
+          2790,
+          210,
+          81
+        ]
+      ]
+    },
+    {
+      "kind": "step",
+      "cellSet": [
+        "x1",
+        "x3"
+      ],
+      "samples": [
+        [
+          0,
+          1550,
+          223,
+          94
+        ],
+        [
+          31,
+          1490,
+          221,
+          90
+        ],
+        [
+          79,
+          2800,
+          213,
+          83
+        ]
+      ]
+    }
+  ],
+  "maintenance": [
+    {
+      "id": "a-E",
+      "room": "east",
+      "t0": 2040,
+      "t1": 2220
+    },
+    {
+      "id": "a-S",
+      "room": "south",
+      "t0": 2110,
+      "t1": 2350
+    }
+  ]
+}
