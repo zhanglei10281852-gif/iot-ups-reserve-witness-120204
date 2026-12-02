@@ -28,3 +28,8 @@ test('附加运行资料中的设备和时间可相互核对', () => {
   assert(first.t0 < second.t1 && second.t0 < first.t1);
   assert(extra.records.find(e => e.kind === 'grid-drop').t < extra.records.find(e => e.kind === 'unload').t);
 });
+test('南房机柜允许同一个移动接点，但可接受的切换空档不同', () => {
+  const south=extra.rooms.find(room => room.id === 'south');
+  assert(south.racks.every(rack => rack.eligible.includes(south.dock)));
+  assert(south.racks[0].maxTransferMs !== south.racks[1].maxTransferMs);
+});

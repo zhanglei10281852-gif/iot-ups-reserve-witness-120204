@@ -9,7 +9,34 @@
     {
       "id": "south",
       "dock": "dS",
-      "maxTransferMs": 11
+      "maxTransferMs": 11,
+      "supplyBranches": [
+        "S1",
+        "S2"
+      ],
+      "racks": [
+        {
+          "id": "rS05",
+          "normalW": 1560,
+          "reserveSeconds": 210,
+          "maxTransferMs": 12,
+          "eligible": [
+            "S1",
+            "S2",
+            "dS"
+          ]
+        },
+        {
+          "id": "rS18",
+          "normalW": 1310,
+          "reserveSeconds": 265,
+          "maxTransferMs": 10,
+          "eligible": [
+            "S2",
+            "dS"
+          ]
+        }
+      ]
     }
   ],
   "mobile": {
